@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Manage equipment</title>
+ <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+<main class="container page">
+ <div class="admin-heading">
+  <div><span class="eyebrow dark">ADMIN AREA</span><h1>Manage equipment</h1></div>
+  <div class="admin-actions">
+   <a class="btn btn-yellow" th:href="@{/admin/tools/new}">Add equipment</a>
+   <a class="btn admin-secondary" th:href="@{/admin/bookings}">Rental requests</a>
+   <form th:action="@{/admin/logout}" method="post"><button class="btn logout-btn" type="submit">Log out</button></form>
+  </div>
+ </div>
+ <p class="intro">Add equipment to the rental catalog or update and remove existing listings.</p>
+ <div class="table-wrap">
+  <table>
+   <thead><tr><th>Name</th><th>Category</th><th>Daily rate</th><th>Status</th><th>Actions</th></tr></thead>
+   <tbody>
+    <tr th:each="tool:${equipment}">
+     <td th:text="${tool.name}"></td><td th:text="${tool.category}"></td>
+     <td><span th:text="${tool.price}"></span> <span th:text="${tool.unit}"></span></td>
+     <td th:text="${tool.status}"></td>
+     <td class="tool-actions">
+      <a class="small-btn" th:href="@{/admin/tools/{id}/edit(id=${tool.id})}">Edit</a>
+      <form th:action="@{/admin/tools/{id}/delete(id=${tool.id})}" method="post" onsubmit="return confirm('Delete this equipment listing?')">
+       <button class="small-btn delete-btn" type="submit">Delete</button>
+      </form>
+     </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(equipment)}"><td colspan="5">No equipment listings yet. Add equipment to get started.</td></tr>
+   </tbody>
+  </table>
+ </div>
+</main>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

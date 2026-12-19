@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Customer Login</title>
+ <link rel="stylesheet" th:href="@{/css/site.css(v=3)}">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+<main class="container page login-page">
+ <div class="login-card auth-card">
+  <span class="eyebrow dark">CUSTOMER ACCESS</span>
+  <h1>Log in</h1>
+  <p class="intro">Log in to access the full farming equipment rental website.</p>
+  <form class="login-form" th:action="@{/login}" method="post">
+   <label>Email address
+    <input type="email" name="email" autocomplete="email" required autofocus>
+   </label>
+   <label>Password
+    <input type="password" name="password" autocomplete="current-password" required>
+   </label>
+   <p class="login-error" th:if="${loginError}" th:text="${loginError}"></p>
+   <button class="btn btn-yellow" type="submit">Log in</button>
+  </form>
+  <p class="account-switch">New here? <a th:href="@{/register}">Create an account</a></p>
+ </div>
+</main>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>
